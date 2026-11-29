@@ -1,10 +1,12 @@
-import { pickLang, applyLang } from './i18n.js?v=088b2229e7';
-import { revealContact } from './contact.js?v=088b2229e7';
-import { mountGitLine } from './gitline.js?v=088b2229e7';
-import { STRINGS } from './strings.js?v=088b2229e7';
-import { mountBoard } from './board.js?v=088b2229e7';
-import { mountHero } from './hero.js?v=088b2229e7';
-import { hit } from './count.js?v=088b2229e7';
+import { pickLang, applyLang } from './i18n.js?v=95cab82abe';
+import { revealContact } from './contact.js?v=95cab82abe';
+import { mountGitLine } from './gitline.js?v=95cab82abe';
+import { STRINGS } from './strings.js?v=95cab82abe';
+import { mountBoard } from './board.js?v=95cab82abe';
+import { mountHero } from './hero.js?v=95cab82abe';
+import { hit } from './count.js?v=95cab82abe';
+import { settleScroll } from './settle.js?v=95cab82abe';
+import { edgeFades } from './edges.js?v=95cab82abe';
 
 // GitHub Pages cannot send frame-ancestors / X-Frame-Options: refuse to be shown inside another site's frame
 try { if (window.top !== window.self && window.top.location.origin !== location.origin) throw 0; } catch { document.documentElement.hidden = true; }
@@ -34,6 +36,7 @@ document.getElementById('lang-toggle').addEventListener('click', () => {
 });
 
 mountGitLine(document.querySelector('main.page'), document.querySelector('.rail'));
+document.querySelectorAll('.toc, .svg-scroll').forEach(edgeFades);
 
 const reveal = document.getElementById('contact-reveal');
 reveal.hidden = false;
@@ -52,7 +55,7 @@ const board = document.querySelector('.board');
 if (board) mountBoard(board);
 
 // Station visuals are loaded lazily, each in its own module (see stations.js).
-import('./stations.js?v=088b2229e7').then((m) => m.mountStations({ t, onLangChange, currentLang })).catch(() => {});
+import('./stations.js?v=95cab82abe').then((m) => m.mountStations({ t, onLangChange, currentLang })).catch(() => {});
 
 
 // the hero CV link follows the page language
@@ -73,11 +76,12 @@ document.addEventListener('click', (e) => {
 });
 
 // Visuals mount lazily and change the page height while a smooth scroll to a section is running: once it
-// has settled, bring the section back to the top if it ended up away from it.
+// has ended, bring the section back to the top, unless the visitor has scrolled meanwhile (see settle.js).
+let stopSettle = null;
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[href^="#"]');
   const target = a && a.hash.length > 1 && document.getElementById(a.hash.slice(1));
   if (!target || target.hidden) return;
-  const settle = () => { if (Math.abs(target.getBoundingClientRect().top) > 60) target.scrollIntoView({ behavior: 'auto' }); };
-  for (const ms of [900, 2000]) setTimeout(settle, ms);
+  stopSettle?.();
+  stopSettle = settleScroll(target);
 });

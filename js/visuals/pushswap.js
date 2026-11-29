@@ -1,5 +1,5 @@
-import { applyOp, shuffled } from './pushswap-ops.js?v=088b2229e7';
-import { runProgram } from '../run-wasm.js?v=088b2229e7';
+import { applyOp, shuffled } from './pushswap-ops.js?v=95cab82abe';
+import { runProgram } from '../run-wasm.js?v=95cab82abe';
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -16,7 +16,8 @@ export function mount(el, { t, onLangChange }) {
   let initial = [], state = { a: [], b: [] }, ops = [], step = 0, raf = 0, rank = new Map(), result = '', run = 0;
 
   function draw() {
-    const W = LW, H = LH, half = W / 2, n = Math.max(initial.length, 1), rowH = H / n;
+    // the bars stop above a strip for the stack names: drawn over the bars, "A" was lost in the widest red ones
+    const W = LW, H = LH, LABEL = 18, half = W / 2, n = Math.max(initial.length, 1), rowH = (H - LABEL) / n;
     ctx.fillStyle = '#0e0e0e'; ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = '#2a2a2a'; ctx.fillRect(half - 1, 0, 2, H);
     for (const [stack, x0] of [[state.a, 8], [state.b, half + 8]]) {
@@ -27,7 +28,7 @@ export function mount(el, { t, onLangChange }) {
       });
     }
     ctx.fillStyle = '#8f8c86'; ctx.font = '12px "IBM Plex Mono", monospace';
-    ctx.fillText('A', half - 18, H - 8); ctx.fillText('B', W - 18, H - 8);
+    ctx.fillText('A', 8, H - 5); ctx.fillText('B', half + 8, H - 5);
     count.textContent = ops.length ? `${step} / ${ops.length} ${t('ps.ops')}` : '';
   }
 

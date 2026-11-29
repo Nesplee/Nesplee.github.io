@@ -1,11 +1,14 @@
-import { el, reduced, fmtUSD, fmtPct, fmtDate, fmtDay } from './svg.js?v=088b2229e7';
-import { splitGaps, change } from './series.js?v=088b2229e7';
-import { getJson } from './data.js?v=088b2229e7';
+import { el, reduced, fmtMoney, fmtPct, fmtDate, fmtDay } from './svg.js?v=95cab82abe';
+import { splitGaps, change } from './series.js?v=95cab82abe';
+import { getJson } from './data.js?v=95cab82abe';
 
-// Real TCGplayer prices (mid, USD) exported from the owner's tracker API (data/tracker.json),
+// Real TCGplayer prices (mid, converted to CHF at the ECB rate of each day since 2026-11-18) exported from the owner's tracker API (data/tracker.json),
 // plus an animated sketch of the pipeline described in the card-price-tracker README.
 export async function mount(el0, { t, onLangChange, currentLang }) {
   const data = await getJson('../../data/tracker.json', import.meta.url);
+  const currency = data.currency ?? 'USD';
+  const money = (v, lang) => fmtMoney(v, lang, currency);
+  const num = (v, lang) => new Intl.NumberFormat(lang === 'fr' ? 'fr-CH' : 'en-GB', { maximumFractionDigits: 0 }).format(v);
   const chart = el0.querySelector('[data-tr="chart"]');
   const tabs = el0.querySelector('[data-tr="tabs"]');
   const flow = el0.querySelector('[data-tr="flow"]');
@@ -36,7 +39,7 @@ export async function mount(el0, { t, onLangChange, currentLang }) {
       b.innerHTML = `<span class="n"></span><span class="s"></span><svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"></svg><span class="p ${ch >= 0 ? 'up' : 'down'}"></span>`;
       b.querySelector('.n').textContent = c.name;
       b.querySelector('.s').textContent = c.set;
-      b.querySelector('.p').textContent = `${fmtUSD(c.points.at(-1)[1], lang)} · ${fmtPct(ch)}`;
+      b.querySelector('.p').textContent = `${money(c.points.at(-1)[1], lang)} · ${fmtPct(ch)}`;
       sparkline(b.querySelector('svg'), c.points);
       b.addEventListener('click', () => { current = c; renderTabs(); renderChart(); });
       return b;
@@ -58,7 +61,7 @@ export async function mount(el0, { t, onLangChange, currentLang }) {
     for (let k = 0; k <= 3; k++) {
       const v = lo + ((hi - lo) * k) / 3;
       el(chart, 'line', { x1: L, x2: R, y1: Y(v), y2: Y(v), class: 'grid' });
-      el(chart, 'text', { x: 6, y: Y(v) + 4, class: 'ax' }, fmtUSD(v, lang));
+      el(chart, 'text', { x: 6, y: Y(v) + 4, class: 'ax' }, num(v, lang)); // the currency is in the title: "CHF" would not fit left of the chart
     }
     for (const i of [0, Math.floor(pts.length / 2), pts.length - 1]) el(chart, 'text', { x: X(pts[i][0]), y: B + 20, class: 'ax', 'text-anchor': i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle' }, fmtDate(pts[i][0], lang));
     const segs = splitGaps(pts);
@@ -69,14 +72,14 @@ export async function mount(el0, { t, onLangChange, currentLang }) {
     for (let i = 1; i < segs.length; i++) el(chart, 'text', { x: (X(segs[i - 1].at(-1)[0]) + X(segs[i][0][0])) / 2, y: B - 8, class: 'ax', 'text-anchor': 'middle' }, t('tr.gap'));
     const max = pts.reduce((a, b) => (b[1] > a[1] ? b : a)), last = pts.at(-1);
     el(chart, 'circle', { cx: X(max[0]), cy: Y(max[1]), r: 5, class: 'peak' });
-    el(chart, 'text', { x: Math.min(X(max[0]), R - 60), y: Y(max[1]) - 12, class: 'lbl', 'text-anchor': 'middle' }, `${t('tr.peak')} ${fmtUSD(max[1], lang)}`);
+    el(chart, 'text', { x: Math.min(X(max[0]), R - 60), y: Y(max[1]) - 12, class: 'lbl', 'text-anchor': 'middle' }, `${t('tr.peak')} ${money(max[1], lang)}`);
     el(chart, 'circle', { cx: X(last[0]), cy: Y(last[1]), r: 5, class: 'last' });
     // last price: above or below its point, on the side where the curve passes less (the label is ~150 wide)
     const near = pts.filter((p) => X(p[0]) > X(last[0]) - 160).map((p) => Y(p[1]));
     const above = Y(last[1]) - 14, below = Math.min(B - 8, Y(last[1]) + 26);
     const hits = (y) => near.filter((v) => v > y - 18 && v < y + 6).length;
-    el(chart, 'text', { x: X(last[0]) - 8, y: above > T + 30 && hits(above) <= hits(below) ? above : below, class: 'lbl ok', 'text-anchor': 'end' }, `${fmtDate(last[0], lang)} · ${fmtUSD(last[1], lang)}`);
-    el(chart, 'text', { x: L, y: 22, class: 'ttl' }, `${current.name} · ${current.set} — ${t('tr.trend')}`);
+    el(chart, 'text', { x: X(last[0]) - 8, y: above > T + 30 && hits(above) <= hits(below) ? above : below, class: 'lbl ok', 'text-anchor': 'end' }, `${fmtDate(last[0], lang)} · ${money(last[1], lang)}`);
+    el(chart, 'text', { x: L, y: 22, class: 'ttl' }, `${current.name} · ${current.set} — ${t('tr.trend')} (${currency})`);
     // hover / touch: vertical guide, dot and the price of the day under the pointer
     const hov = el(chart, 'g', { class: 'hov', display: 'none' });
     el(hov, 'line', { y1: T, y2: B, class: 'cross' });
@@ -105,7 +108,7 @@ export async function mount(el0, { t, onLangChange, currentLang }) {
     const [ln, dot, lbl] = hov.children;
     ln.setAttribute('x1', bx); ln.setAttribute('x2', bx);
     dot.setAttribute('cx', bx); dot.setAttribute('cy', by);
-    lbl.textContent = `${fmtDate(best[0], lang)} · ${fmtUSD(best[1], lang)}`;
+    lbl.textContent = `${fmtDate(best[0], lang)} · ${money(best[1], lang)}`;
     lbl.setAttribute('x', bx); lbl.setAttribute('y', by - 14 > T + 12 ? by - 14 : by + 26);
     lbl.setAttribute('text-anchor', bx < L + 80 ? 'start' : bx > R - 80 ? 'end' : 'middle');
     hov.setAttribute('display', 'inline'); chart.classList.add('is-hov');

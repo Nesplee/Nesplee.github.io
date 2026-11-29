@@ -1,13 +1,13 @@
 // Each [data-visual="<name>"] element gets its visual module, imported when it nears the viewport.
 const MODULES = {
-  pushswap: () => import('./visuals/pushswap.js?v=088b2229e7'),
-  game: () => import('./visuals/game.js?v=088b2229e7'),
-  tracker: () => import('./visuals/tracker.js?v=088b2229e7'),
-  annonces: () => import('./visuals/annonces.js?v=088b2229e7'),
-  philo: () => import('./visuals/philo.js?v=088b2229e7'),
-  minishell: () => import('./visuals/minishell.js?v=088b2229e7'),
-  inception: () => import('./visuals/inception.js?v=088b2229e7'),
-  kepler: () => import('./visuals/kepler.js?v=088b2229e7'),
+  pushswap: () => import('./visuals/pushswap.js?v=95cab82abe'),
+  game: () => import('./visuals/game.js?v=95cab82abe'),
+  tracker: () => import('./visuals/tracker.js?v=95cab82abe'),
+  annonces: () => import('./visuals/annonces.js?v=95cab82abe'),
+  philo: () => import('./visuals/philo.js?v=95cab82abe'),
+  minishell: () => import('./visuals/minishell.js?v=95cab82abe'),
+  inception: () => import('./visuals/inception.js?v=95cab82abe'),
+  kepler: () => import('./visuals/kepler.js?v=95cab82abe'),
 };
 
 export function mountStations(ctx) {

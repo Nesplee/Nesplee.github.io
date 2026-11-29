@@ -1,6 +1,6 @@
-import { treeFor } from './minishell-tree.js?v=088b2229e7';
-import { el, reduced, fmtDay } from './svg.js?v=088b2229e7';
-import { getJson } from './data.js?v=088b2229e7';
+import { treeFor } from './minishell-tree.js?v=95cab82abe';
+import { el, reduced, fmtDay } from './svg.js?v=95cab82abe';
+import { getJson } from './data.js?v=95cab82abe';
 
 // Replays a real session of the owner's minishell (recordings/minishell.json): the terminal as it was,
 // and, for each command, the processes it forked (logged by link-time wrappers, code unchanged).

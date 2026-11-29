@@ -53,7 +53,7 @@ nav.top { position: sticky; top: 0; z-index: 10; display: grid; grid-template-co
   background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
 /* the top bar sits on the page grid: the name starts where the content starts, the language button ends where it ends */
 @media (min-width: 901px) { nav.top { padding-left: calc(max(var(--gutter), 50% - var(--max) / 2 + var(--gutter)) + 72px); padding-right: max(var(--gutter), calc(50% - var(--max) / 2 + var(--gutter))); } }
-.brand { font: 900 18px var(--sans); letter-spacing: -.02em; word-spacing: .25em; text-decoration: none; text-transform: uppercase; }
+.brand { padding-block: 4px; font: 900 18px var(--sans); letter-spacing: -.02em; word-spacing: .25em; text-decoration: none; text-transform: uppercase; }
 .toc { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; font: 500 14px var(--sans); }
 /* no numbers in the menu: they mixed station numbers (01, 02, 09, 10) with a count of certificates (21) */
 .toc a { text-decoration: none; padding-bottom: 3px; border-bottom: 2px solid transparent; transition: border-color .2s; }
@@ -63,7 +63,14 @@ nav.top { position: sticky; top: 0; z-index: 10; display: grid; grid-template-co
   nav.top { grid-template-columns: 1fr auto; gap: 0 12px; padding-top: 8px; padding-bottom: 0; }
   .toc { grid-column: 1 / -1; grid-row: 2; gap: 20px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); }
   .toc a { display: inline-flex; align-items: center; min-height: 40px; }
+  .toc { padding-block: 6px; margin-block: -6px; } /* room for the focus outline inside the fade mask below */
 }
+/* sideways-scrolling boxes fade out where more is hidden (edges.js sets the classes) */
+/* only while a fade shows: a mask also clips the focus outlines that stick out of the box */
+:is(.toc, .svg-scroll):is(.more-left, .more-right) { --fade-l: 0px; --fade-r: 0px; -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent); mask-image: linear-gradient(to right, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent); }
+:is(.toc, .svg-scroll).more-left { --fade-l: 36px; }
+:is(.toc, .svg-scroll).more-right { --fade-r: 36px; }
+.svg-scroll:focus-visible { outline-offset: -3px; }
 
 /* ---------- hero ---------- */
 .hero { min-height: calc(100vh - 60px); display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: auto 1fr auto; column-gap: 20px; padding-top: clamp(16px, 3vh, 40px); padding-bottom: clamp(16px, 3vh, 48px); overflow: visible; }
@@ -78,7 +85,7 @@ nav.top { position: sticky; top: 0; z-index: 10; display: grid; grid-template-co
 .hero .intro { grid-column: 1 / 7; margin: 0; font: 400 clamp(18px, 1.5vw, 22px)/1.4 var(--sans); }
 .facts { grid-column: 7 / 13; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .facts li { min-width: 0; }
-@media (max-width: 700px) { .facts { gap: 10px; } .facts li span { font-size: 10px; letter-spacing: .02em; } }
+@media (max-width: 700px) { .facts { gap: 10px; } .facts li span { display: block; margin-top: 8px; font-size: 10px; line-height: 1.3; letter-spacing: .02em; } }
 .facts b { display: block; font: 200 clamp(48px, 5.5vw, 92px)/.9 var(--sans); letter-spacing: -.04em; }
 .facts span { font: 500 13px var(--sans); text-transform: uppercase; letter-spacing: .06em; }
 @media (max-width: 700px) {
@@ -393,8 +400,16 @@ section.proj[id] { scroll-margin-top: 20px; }
 .kp .acc { margin-top: 12px; display: grid; gap: 8px; font: 11.5px var(--mono); }
 .kp .acc div { display: grid; grid-template-columns: 18px 1fr; gap: 6px; padding-bottom: 7px; border-bottom: 1px solid #0e0e0e1a; } .kp .acc b { color: var(--red); }
 .kp .orbit { flex: 1; margin-top: 4px; min-height: 110px; } .kp .orbit svg { width: 100%; height: 100%; display: block; }
-.kp .orbit line { stroke: var(--screen-muted); stroke-width: 1; stroke-dasharray: 3 3; }
-.kp .orbit text { font: 600 9.5px var(--mono); fill: var(--screen-ink); letter-spacing: .03em; } .kp .orbit text.me { font-size: 10px; }
+.kp .orbit .link { fill: none; stroke: #3a3936; stroke-width: 1.2; stroke-linecap: round; }
+.kp .orbit .pulse { fill: var(--hot); }
+.kp .orbit .team .ring { fill: var(--screen-2); stroke: #4a4844; stroke-width: 1; transition: stroke .4s, fill .4s; }
+.kp .orbit .team .who { fill: var(--screen-ink); }
+.kp .orbit .team.hit .ring { stroke: var(--hot); fill: #2a1513; transition: none; }
+.kp .orbit .core { fill: var(--red); }
+.kp .orbit .halo { fill: none; stroke: var(--hot); stroke-width: 1.2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.kp .orbit .hub.hit .halo { animation: kp-halo .9s ease-out; }
+@keyframes kp-halo { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(1.9); } }
+.kp .orbit text { font: 600 10px var(--mono); fill: var(--screen-ink); letter-spacing: .03em; }
 .kp-note { font: 12px var(--mono); color: var(--muted); margin: 14px 0 0; }
 #st-kepler .tags { margin-top: 22px; }
 @media (max-width: 900px) {
@@ -594,3 +609,20 @@ section.stop { padding-top: 84px; padding-bottom: 84px; }
 .cert-more summary:hover, .cert-more summary:focus-visible { color: var(--hot); }
 .cert-more[open] summary { margin-bottom: 10px; }
 @media (max-width: 700px) { .cert-more summary { padding: 12px 0; } } /* a thumb-sized target */
+
+/* Space kept for the parts the visual modules fill when they mount (stations.js): without it the page grew by
+   ~1,000 px on a phone while one scrolled, and moved the sections under a smooth scroll. Measured after mounting;
+   :empty drops the reservation as soon as the content is there. Six card tabs: data/tracker.json has six cards. */
+.card-tabs:empty { min-height: 402px; }
+.kp .runs:empty { min-height: 120px; }
+.kp .exec:empty { min-height: 73px; }
+.kp .leds:empty { min-height: 69px; }
+.une .head:empty, .une [data-an="today"]:empty { min-height: 27px; }
+.une .rec:empty { min-height: 56px; }
+.une [data-an="recd"]:empty { min-height: 23px; }
+.une .cloud:empty { min-height: 340px; }
+@media (max-width: 900px) {
+  .kp .runs:empty { min-height: calc(105px + (100vw - 160px) / 3); } /* four rows of twelve squares, as wide as the tile */
+  .une .cloud:empty { min-height: 120px; }
+}
+@media (max-width: 700px) { .une .cloud:empty { min-height: 200px; } }

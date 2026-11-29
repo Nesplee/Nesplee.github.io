@@ -32,6 +32,7 @@ try { if (window.top !== window.self && window.top.location.origin !== location.
     locateFile: (file) => '../wasm/cub3d/' + file + (/^[0-9a-f]{10}$/.test(new URLSearchParams(location.search).get('v') || '') ? '?v=' + new URLSearchParams(location.search).get('v') : ''), // only a build hash is accepted
     mlxLoopCalls: 1,
     mlxPointerLock: true,
+    mlxLookKey: 65470, // F1: the game's own mouse-look toggle, kept in step with the pointer capture (mlx_web.c)
     mlxPngKey: pngKey,
     print: (line) => console.log(line),
     printErr: (line) => console.warn(line),

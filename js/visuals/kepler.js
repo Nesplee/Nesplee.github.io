@@ -1,4 +1,4 @@
-import { el, NS, reduced } from './svg.js?v=088b2229e7';
+import { el, reduced } from './svg.js?v=95cab82abe';
 
 // Kepler bento: illustrative animations, one per mission tile. No real data, no internal names.
 export function mount(root, { t, onLangChange, currentLang }) {
@@ -140,22 +140,53 @@ export function mount(root, { t, onLangChange, currentLang }) {
     setTimeout(() => b.classList.remove('warn'), 1500);
   });
 
-  // four teams around the daily
-  const teams = [[38, 18], [162, 18], [42, 96], [158, 96]];
+  // four teams around the daily: exchanges go both ways along curved links, under the hub; every few
+  // seconds the daily reaches all four teams at once and they answer
+  const HUB = [100, 55], R = 16, DUR = 950;
+  const teams = [[30, 22], [170, 22], [30, 88], [170, 88]];
+  let wires, links = [], groups = [], hub = null;
+  const pulses = new Set();
+  let raf = 0;
   function drawOrbit() {
     const svg = $('orbit');
     svg.replaceChildren();
-    for (const [x, y] of teams) el(svg, 'line', { x1: 100, y1: 57, x2: x, y2: y });
-    el(svg, 'circle', { cx: 100, cy: 57, r: 17, fill: '#e3241b' });
-    el(svg, 'text', { x: 100, y: 60.5, 'text-anchor': 'middle', class: 'me' }, t('kp.me'));
-    for (const [x, y] of teams) el(svg, 'circle', { cx: x, cy: y, r: 3.5, fill: '#f1efea' });
+    pulses.clear();
+    wires = el(svg, 'g');
+    links = teams.map(([x, y]) => el(wires, 'path', { class: 'link', d: `M${HUB[0]} ${HUB[1]} Q${(HUB[0] + x) / 2} ${HUB[1] + (y - HUB[1]) * 0.1} ${x} ${y}` }));
+    groups = teams.map(([x, y]) => {
+      const g = el(svg, 'g', { class: 'team', transform: `translate(${x} ${y})` });
+      el(g, 'circle', { class: 'ring', r: 10 });
+      for (const [dx, dy] of [[-3.6, 2.4], [3.6, 2.4], [0, -3.4]]) el(g, 'circle', { class: 'who', cx: dx, cy: dy, r: 2.3 });
+      return g;
+    });
+    hub = el(svg, 'g', { class: 'hub' });
+    el(hub, 'circle', { class: 'halo', cx: HUB[0], cy: HUB[1], r: R });
+    el(hub, 'circle', { class: 'core', cx: HUB[0], cy: HUB[1], r: R });
+    el(hub, 'text', { x: HUB[0], y: HUB[1] + 3.5, 'text-anchor': 'middle', class: 'me' }, t('kp.me'));
   }
-  every(800, () => {
-    const [x, y] = teams[pick(4)], svg = $('orbit');
-    const p = document.createElementNS(NS, 'circle');
-    p.setAttribute('cx', 100); p.setAttribute('cy', 57); p.setAttribute('r', 3); p.setAttribute('fill', '#ff5a4a');
-    svg.append(p);
-    p.animate([{ transform: 'translate(0,0)' }, { transform: `translate(${x - 100}px, ${y - 57}px)` }], { duration: 900, easing: 'ease-in-out' }).onfinish = () => p.remove();
+  const flash = (node, ms = 450) => { node.classList.add('hit'); clearTimeout(node.hitTimer); node.hitTimer = setTimeout(() => node.classList.remove('hit'), ms); };
+  function frame(now) {
+    raf = 0;
+    for (const p of pulses) {
+      const k = Math.min(1, (now - p.t0) / DUR), e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+      const path = links[p.i], len = path.getTotalLength(), pt = path.getPointAtLength(len * (p.inward ? 1 - e : e));
+      p.dot.setAttribute('cx', pt.x); p.dot.setAttribute('cy', pt.y);
+      if (k === 1) { pulses.delete(p); p.dot.remove(); if (!p.inward) flash(groups[p.i]); p.then?.(); }
+    }
+    if (pulses.size) raf = requestAnimationFrame(frame);
+  }
+  function send(i, inward, then) {
+    if (!wires?.isConnected) return;
+    const dot = el(wires, 'circle', { class: 'pulse', r: 2.6, cx: HUB[0], cy: HUB[1] });
+    pulses.add({ i, inward, dot, then, t0: performance.now() });
+    raf ||= requestAnimationFrame(frame);
+  }
+  let tick = 0;
+  every(900, () => {
+    if (++tick % 7 === 0) { // the daily: everyone at once, then the answers come back
+      flash(hub, 900);
+      teams.forEach((_, i) => send(i, false, () => setTimeout(() => send(i, true), 250 + i * 90)));
+    } else if (tick % 7 < 6) send(pick(4), Math.random() < 0.5);
   });
 
   const all = () => {

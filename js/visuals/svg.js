@@ -11,7 +11,8 @@ export function el(parent, name, attrs = {}, text) {
 
 export const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export const fmtUSD = (v, lang) => new Intl.NumberFormat(lang === 'fr' ? 'fr-CH' : 'en-GB', { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 }).format(v);
+// prices in the currency of the snapshot (USD before 2026-11-18, CHF since: see scripts/export-tracker.mjs)
+export const fmtMoney = (v, lang, currency = 'USD') => new Intl.NumberFormat(lang === 'fr' ? 'fr-CH' : 'en-GB', { style: 'currency', currency, currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 }).format(v);
 export const fmtPct = (v) => `${v > 0 ? '+' : ''}${Math.round(v * 100)} %`;
 export const fmtDay = (d, lang) => new Intl.DateTimeFormat(lang === 'fr' ? 'fr-CH' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(d + 'T00:00:00Z'));
 export const fmtDate = (d, lang) => new Intl.DateTimeFormat(lang === 'fr' ? 'fr-CH' : 'en-GB', { day: 'numeric', month: 'short' }).format(new Date(d + 'T00:00:00Z'));
