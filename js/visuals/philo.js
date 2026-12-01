@@ -1,6 +1,6 @@
-import { stateAt } from './philo-state.js?v=95cab82abe';
-import { el, reduced, fmtDay } from './svg.js?v=95cab82abe';
-import { getJson } from './data.js?v=95cab82abe';
+import { stateAt } from './philo-state.js?v=000c5af1d1';
+import { el, reduced, fmtDay } from './svg.js?v=000c5af1d1';
+import { getJson } from './data.js?v=000c5af1d1';
 
 // Replays a real run of the owner's philo binary (recordings/philo-*.json): table, forks held, meals,
 // and the very lines the program printed, in time.
@@ -36,7 +36,7 @@ export async function mount(root, { t, onLangChange, currentLang }) {
         el(svg, 'rect', { x: fx - 2, y: fy - 9, width: 4, height: 18, rx: 2, class: 'fork', transform: `rotate(${(a * 180) / Math.PI + 90} ${fx} ${fy})` });
       }
       const lx = C + (R + 44) * Math.cos(a), ly = C + (R + 44) * Math.sin(a);
-      el(svg, 'text', { x: lx, y: ly + 4, 'text-anchor': 'middle', class: 'nl small' }, `${t('ph.' + st)} · ${s.meals[i]}`);
+      el(svg, 'text', { x: lx, y: ly + 4, 'text-anchor': 'middle', class: 'nl small' }, `${t('ph.' + st)} (${s.meals[i]})`);
     }
     const past = run.events.filter((e) => e.t <= time).slice(-7);
     log.replaceChildren(...past.map((e) => {

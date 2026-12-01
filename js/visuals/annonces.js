@@ -1,5 +1,5 @@
-import { reduced } from './svg.js?v=95cab82abe';
-import { getJson } from './data.js?v=95cab82abe';
+import { reduced } from './svg.js?v=000c5af1d1';
+import { getJson } from './data.js?v=000c5af1d1';
 
 // Real counts from the owner's annonces database (data/annonces.json: per source host and per day,
 // last 30 days — no company names or titles), laid out as the front page of a morning paper.

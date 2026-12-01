@@ -1,6 +1,6 @@
-import { bootOrder } from './inception-order.js?v=95cab82abe';
-import { el, reduced } from './svg.js?v=95cab82abe';
-import { getJson } from './data.js?v=95cab82abe';
+import { bootOrder } from './inception-order.js?v=000c5af1d1';
+import { el, reduced } from './svg.js?v=000c5af1d1';
+import { getJson } from './data.js?v=000c5af1d1';
 
 // The owner's Inception stack, drawn from data/inception.json (exported from the real docker-compose.yml).
 // Start order comes from depends_on; the links between services are the ones the project README describes.
@@ -14,7 +14,7 @@ const ranges = (ports) => {
   for (let i = 0; i < nums.length; i++) {
     let j = i;
     while (nums[j + 1] === nums[j] + 1) j++;
-    out.push(j > i ? `${nums[i]}–${nums[j]}` : String(nums[i]));
+    out.push(j > i ? `${nums[i]}-${nums[j]}` : String(nums[i]));
     i = j;
   }
   return out;
@@ -34,7 +34,7 @@ export async function mount(root, { t, onLangChange }) {
     el(svg, 'rect', { x: 14, y: 52, width: 110, height: 36, rx: 6, class: 'node' });
     el(svg, 'text', { x: 69, y: 75, 'text-anchor': 'middle', class: 'nl' }, t('in.visitor'));
     el(svg, 'path', { d: 'M124 70H190', class: 'edge' });
-    el(svg, 'text', { x: 157, y: 63, 'text-anchor': 'middle', class: 'nl small' }, '443 · TLS');
+    el(svg, 'text', { x: 157, y: 63, 'text-anchor': 'middle', class: 'nl small' }, '443/TLS');
     for (const [a, b, label] of LINKS) {
       if (!POS[a] || !POS[b]) continue;
       const [x1, y1] = POS[a], [x2, y2] = POS[b];
@@ -45,7 +45,7 @@ export async function mount(root, { t, onLangChange }) {
       const [x, y] = POS[name] ?? [610, 230 + 40 * Object.keys(POS).indexOf(name)];
       el(svg, 'rect', { x: x - 60, y: y - 22, width: 120, height: 44, rx: 6, class: `node ${up.has(name) ? 'on' : 'off'} ${name === 'nginx' ? 'hot' : ''}` });
       el(svg, 'text', { x, y: y - 2, 'text-anchor': 'middle', class: 'nl' }, name);
-      const sub = s.ports.length ? ranges(s.ports).join(' · ') : s.volumes.length ? `vol: ${s.volumes.join(', ')}` : t('in.internal');
+      const sub = s.ports.length ? ranges(s.ports).join(', ') : s.volumes.length ? `vol: ${s.volumes.join(', ')}` : t('in.internal');
       el(svg, 'text', { x, y: y + 13, 'text-anchor': 'middle', class: 'nl small' }, sub);
     }
     list.replaceChildren(...order.map((n, i) => {

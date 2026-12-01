@@ -1,6 +1,6 @@
-import { treeFor } from './minishell-tree.js?v=95cab82abe';
-import { el, reduced, fmtDay } from './svg.js?v=95cab82abe';
-import { getJson } from './data.js?v=95cab82abe';
+import { treeFor } from './minishell-tree.js?v=000c5af1d1';
+import { el, reduced, fmtDay } from './svg.js?v=000c5af1d1';
+import { getJson } from './data.js?v=000c5af1d1';
 
 // Replays a real session of the owner's minishell (recordings/minishell.json): the terminal as it was,
 // and, for each command, the processes it forked (logged by link-time wrappers, code unchanged).
@@ -38,7 +38,7 @@ export async function mount(root, { t, onLangChange, currentLang }) {
     }
     svg.setAttribute('viewBox', `0 0 ${W} ${Math.max(120, rows.length * 70 + 10)}`);
     stats.textContent = r.children.length
-      ? `fork ×${r.children.length} · pipe ×${r.pipes} · dup2 ×${r.dup2}`
+      ? `fork ×${r.children.length}, pipe ×${r.pipes}, dup2 ×${r.dup2}`
       : t('ms.builtin');
   }
 

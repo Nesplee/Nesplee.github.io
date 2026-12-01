@@ -100,8 +100,7 @@ nav.top { position: sticky; top: 0; z-index: 10; display: grid; grid-template-co
 /* ---------- ticker ---------- */
 .ticker { background: var(--ink); color: var(--paper); overflow: hidden; border-block: 1px solid var(--ink); }
 .ticker-track { display: flex; width: max-content; animation: tick 40s linear infinite; }
-.ticker span { display: inline-flex; align-items: center; gap: 10px; padding: 16px 28px; font: 700 22px var(--sans); text-transform: uppercase; letter-spacing: -.01em; }
-.ticker span::after { content: '✳'; color: var(--red); margin-left: 28px; font-size: 16px; }
+.ticker span { display: inline-flex; align-items: center; gap: 10px; padding: 16px 36px; font: 700 22px var(--sans); text-transform: uppercase; letter-spacing: -.01em; }
 .ticker svg { width: 22px; height: 22px; fill: currentColor; }
 @keyframes tick { to { transform: translateX(-50%); } }
 
@@ -148,9 +147,7 @@ img.picon { width: .7em; height: .7em; }
 .project-text.cols { display: grid; grid-template-columns: 1.3fr 1fr; gap: 44px; margin-top: 32px; }
 @media (max-width: 900px) { .project-text.cols { grid-template-columns: 1fr; } }
 .body { font: 400 18px/1.55 var(--sans); max-width: 62ch; }
-.badge-prod { display: inline-flex; align-items: center; gap: 8px; font: 600 13px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--ok); margin-bottom: 10px; }
-.badge-prod::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ok); animation: pulse 1.8s infinite; }
-@keyframes pulse { from { box-shadow: 0 0 0 0 #2fbf7188; } to { box-shadow: 0 0 0 12px #2fbf7100; } }
+.badge-prod { display: inline-flex; align-items: center; gap: 8px; font: 600 13px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--ok); margin-bottom: 10px; padding: 3px 8px; border: 2px solid currentColor; }
 .repo-name { font: 14px var(--mono); color: var(--screen-muted); margin: 8px 0 0; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 22px; padding: 0; list-style: none; }
 .tags li { display: inline-flex; align-items: center; gap: 7px; font: 500 14px var(--sans); padding: 6px 12px; border: 1.5px solid currentColor; }
@@ -165,9 +162,7 @@ a.repo:hover { color: var(--red); }
 .dark .screen { box-shadow: none; outline: 1px solid #f1efea22; }
 .screen.wide { margin: 0 0 8px; }
 .screen .bar { display: flex; gap: 6px; margin-bottom: 10px; align-items: center; }
-.screen .bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3a3a; }
-.screen .bar i:first-child { background: var(--red); }
-.screen .bar span { margin-left: 10px; color: var(--screen-muted); font: 12px var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.screen .bar span { color: var(--screen-muted); font: 12px var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .screen canvas, .screen svg, .screen iframe, .screen img.poster { display: block; width: 100%; height: auto; }
 .screen button { color: var(--screen-ink); border-color: #5a5a5a; font-size: 14px; padding: 7px 14px; }
 .screen button:hover { background: var(--screen-ink); color: var(--screen); border-color: var(--screen-ink); }
@@ -313,7 +308,6 @@ button.big:hover { background: var(--red); border-color: var(--red); color: #fff
 .board .pill { display: inline-flex; align-items: center; gap: 5px; margin-left: 8px; padding: 1px 7px; border: 1.5px solid currentColor; font: 600 11px var(--mono); letter-spacing: .04em; color: var(--ink); vertical-align: 1px; }
 .board .pill::before { content: ''; }
 .board .pill.play::before { border-left: 7px solid var(--red); border-block: 4px solid transparent; }
-.board .pill.live::before { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
 .board button:hover .pill, .board [aria-expanded="true"] .pill { color: #fff; }
 .board button:hover .pill.play::before, .board [aria-expanded="true"] .pill.play::before { border-left-color: #fff; }
 .board .g { font: 200 clamp(22px, 2.4vw, 36px) var(--sans); }
@@ -516,7 +510,7 @@ section.proj[id] { scroll-margin-top: 20px; }
 /* availability, on the same line as the kicker */
 .hero .kicker { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 .hero .avail { display: inline-flex; align-items: center; gap: 10px; text-transform: none; letter-spacing: 0; font: 600 15px var(--sans); }
-.hero .avail b { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px #2fbf7133; }
+.hero .avail b { display: none; } /* no status dot: the text says it */
 .hero .avail a { font-weight: 700; text-decoration: none; padding: 2px 10px; background: var(--red); color: #fff; }
 .hero .avail a:hover, .hero .avail a:focus-visible { background: var(--ink); }
 .hero .avail span, .hero .avail a { white-space: nowrap; }

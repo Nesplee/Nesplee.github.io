@@ -1,4 +1,4 @@
-import { el, reduced } from './svg.js?v=95cab82abe';
+import { el, reduced } from './svg.js?v=000c5af1d1';
 
 // Kepler bento: illustrative animations, one per mission tile. No real data, no internal names.
 export function mount(root, { t, onLangChange, currentLang }) {
@@ -11,7 +11,7 @@ export function mount(root, { t, onLangChange, currentLang }) {
 
   // ETL runs: AMC flows exist from the start; the two flows I added start partway (dashed before)
   const COLS = 16, TODAY = COLS - 1;
-  const flows = [['AMC · SFTP', 'kp.existing', 0], ['AMC · API', 'kp.existing', 0], ['kp.strat', 'kp.added', 6], ['kp.indices', 'kp.added', 9]];
+  const flows = [['AMC (SFTP)', 'kp.existing', 0], ['AMC (API)', 'kp.existing', 0], ['kp.strat', 'kp.added', 6], ['kp.indices', 'kp.added', 9]];
   const grid = [];
   function drawRuns() {
     const runs = $('runs');
