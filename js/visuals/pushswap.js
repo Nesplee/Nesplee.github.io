@@ -1,5 +1,5 @@
-import { applyOp, shuffled } from './pushswap-ops.js?v=000c5af1d1';
-import { runProgram } from '../run-wasm.js?v=000c5af1d1';
+import { applyOp, shuffled } from './pushswap-ops.js?v=4e1852416a';
+import { runProgram } from '../run-wasm.js?v=4e1852416a';
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 

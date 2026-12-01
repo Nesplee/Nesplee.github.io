@@ -1,4 +1,4 @@
-import { el, reduced } from './svg.js?v=000c5af1d1';
+import { el, reduced } from './svg.js?v=4e1852416a';
 
 // Kepler bento: illustrative animations, one per mission tile. No real data, no internal names.
 export function mount(root, { t, onLangChange, currentLang }) {

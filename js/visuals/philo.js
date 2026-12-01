@@ -1,6 +1,6 @@
-import { stateAt } from './philo-state.js?v=000c5af1d1';
-import { el, reduced, fmtDay } from './svg.js?v=000c5af1d1';
-import { getJson } from './data.js?v=000c5af1d1';
+import { stateAt } from './philo-state.js?v=4e1852416a';
+import { el, reduced, fmtDay } from './svg.js?v=4e1852416a';
+import { getJson } from './data.js?v=4e1852416a';
 
 // Replays a real run of the owner's philo binary (recordings/philo-*.json): table, forks held, meals,
 // and the very lines the program printed, in time.

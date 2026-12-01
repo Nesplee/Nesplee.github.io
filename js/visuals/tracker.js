@@ -1,6 +1,6 @@
-import { el, reduced, fmtMoney, fmtPct, fmtDate, fmtDay } from './svg.js?v=000c5af1d1';
-import { splitGaps, change } from './series.js?v=000c5af1d1';
-import { getJson } from './data.js?v=000c5af1d1';
+import { el, reduced, fmtMoney, fmtPct, fmtDate, fmtDay } from './svg.js?v=4e1852416a';
+import { splitGaps, change } from './series.js?v=4e1852416a';
+import { getJson } from './data.js?v=4e1852416a';
 
 // Real TCGplayer prices (mid, converted to CHF at the ECB rate of each day since 2026-11-18) exported from the owner's tracker API (data/tracker.json),
 // plus an animated sketch of the pipeline described in the card-price-tracker README.
